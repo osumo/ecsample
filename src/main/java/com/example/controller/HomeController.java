@@ -10,6 +10,5 @@ public class HomeController {
 	public String home() {
 		// templates/home.html を表示する
 		return "home";
-
 	}
 }
