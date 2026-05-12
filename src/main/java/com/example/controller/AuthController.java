@@ -48,11 +48,15 @@ public class AuthController {
 		// DBからユーザを検索する
 		User user = userMapper.findByEmail(form.getEmail());
 
+		//		if (user == null || !passwordEncoder.matches(form.getPassword(), user.getPassword())) {
+		//			model.addAttribute("loginError", "メールアドレスまたはパスワードが違います");
+		//			return "auth/login";
+		//		}
+
 		if (user == null || !passwordEncoder.matches(form.getPassword(), user.getPassword())) {
 			model.addAttribute("loginError", "メールアドレスまたはパスワードが違います");
 			return "auth/login";
 		}
-
 		// ログイン成功：セッションにユーザ情報を保存する
 		session.setAttribute("loginUser", user);
 		return "redirect:/products";
@@ -61,6 +65,7 @@ public class AuthController {
 	/** ログアウト処理を行う */
 	@PostMapping("/logout")
 	public String logout(HttpSession session) {
+
 		session.invalidate();
 		return "redirect:/login";
 	}
